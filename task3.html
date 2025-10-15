@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task3</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            500: '#3b82f6',
+                        },
+                        secondary: {
+                            500: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .password-strength {
+            transition: width 0.3s ease;
+        }
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="bg-gradient-to-r from-primary-500 to-secondary-500 p-6 text-white">
+            <div class="flex items-center justify-center mb-4">
+                <i data-feather="lock" class="w-8 h-8 mr-2"></i>
+                <h1 class="text-2xl font-bold">SecureSignup</h1>
+            </div>
+            <p class="text-center text-white/90">Create your secure account</p>
+        </div>
+
+        <form id="signupForm" class="p-6 space-y-6">
+            <div class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <div class="relative">
+                        <input type="text" id="username" name="username" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                            placeholder="Enter your username">
+                        <i data-feather="user" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <div class="relative">
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                            placeholder="Enter your email">
+                        <i data-feather="mail" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="password" name="password" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                            placeholder="Create a password"
+                            oninput="checkPasswordStrength(this.value)">
+                        <i data-feather="eye-off" id="togglePassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 cursor-pointer" onclick="togglePasswordVisibility('password', this)"></i>
+                    </div>
+                    <div class="mt-2">
+                        <div class="h-1 bg-gray-200 rounded-full overflow-hidden">
+                            <div id="password-strength" class="h-full password-strength w-0"></div>
+                        </div>
+                        <p id="password-hint" class="text-xs mt-1 text-gray-500"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                    <div class="relative">
+                        <input type="password" id="confirm-password" name="confirm-password" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                            placeholder="Confirm your password">
+                        <i data-feather="eye-off" id="toggleConfirmPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 cursor-pointer" onclick="togglePasswordVisibility('confirm-password', this)"></i>
+                    </div>
+                    <p id="password-match" class="text-xs mt-1 h-4"></p>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn"
+                class="w-full bg-primary-500 hover:bg-primary-600 text-white font-medium py-2 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                <span>Create Account</span>
+                <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+            </button>
+
+            <div class="text-center text-sm text-gray-600">
+                Already have an account? <a href="#" class="text-primary-500 hover:text-primary-600 font-medium">Sign in</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        feather.replace();
+
+        function togglePasswordVisibility(fieldId, icon) {
+            const field = document.getElementById(fieldId);
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.setAttribute('data-feather', 'eye');
+            } else {
+                field.type = 'password';
+                icon.setAttribute('data-feather', 'eye-off');
+            }
+            feather.replace();
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('password-strength');
+            const hintText = document.getElementById('password-hint');
+            
+           
+            strengthBar.className = 'h-full password-strength w-0';
+            
+            if (password.length === 0) {
+                hintText.textContent = '';
+                return;
+            }
+            
+            
+            let strength = 0;
+            let color = '';
+            let hint = '';
+            
+            if (password.length >= 8) strength += 1;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength += 1;
+            if (password.match(/\d/)) strength += 1;
+            if (password.match(/[^a-zA-Z\d]/)) strength += 1;
+            
+            switch(strength) {
+                case 1:
+                    color = 'bg-red-500';
+                    hint = 'Weak - Try adding more characters';
+                    break;
+                case 2:
+                    color = 'bg-yellow-500';
+                    hint = 'Moderate - Add uppercase letters or numbers';
+                    break;
+                case 3:
+                    color = 'bg-blue-500';
+                    hint = 'Strong - Almost there!';
+                    break;
+                case 4:
+                    color = 'bg-green-500';
+                    hint = 'Excellent!';
+                    break;
+                default:
+                    color = 'bg-gray-300';
+                    hint = 'Too short';
+            }
+            
+            strengthBar.className = `h-full password-strength ${color} w-${strength}/4`;
+            hintText.textContent = hint;
+            
+           
+            const confirmPassword = document.getElementById('confirm-password');
+            if (confirmPassword && confirmPassword.value) {
+                checkPasswordMatch();
+            }
+        }
+
+        function checkPasswordMatch() {
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm-password');
+            const matchText = document.getElementById('password-match');
+            
+            if (password.value && confirmPassword.value) {
+                if (password.value === confirmPassword.value) {
+                    matchText.textContent = 'Passwords match!';
+                    matchText.className = 'text-xs mt-1 h-4 text-green-500';
+                    confirmPassword.classList.remove('border-red-500');
+                    confirmPassword.classList.add('border-green-500');
+                } else {
+                    matchText.textContent = 'Passwords do not match!';
+                    matchText.className = 'text-xs mt-1 h-4 text-red-500';
+                    confirmPassword.classList.remove('border-green-500');
+                    confirmPassword.classList.add('border-red-500');
+                }
+            } else {
+                matchText.textContent = '';
+            }
+        }
+
+        document.getElementById('confirm-password').addEventListener('input', checkPasswordMatch);
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                const form = document.getElementById('signupForm');
+                form.classList.add('shake');
+                setTimeout(() => form.classList.remove('shake'), 500);
+                
+                document.getElementById('confirm-password').focus();
+                return;
+            }
+            
+          
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '<span>Creating Account...</span>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Account created successfully!');
+                submitBtn.innerHTML = '<span>Account Created!</span><i data-feather="check" class="ml-2 w-4 h-4"></i>';
+                feather.replace();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

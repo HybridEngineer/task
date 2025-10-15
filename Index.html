@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <div id="vanta-bg" class="fixed inset-0 -z-10"></div>
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-gradient-to-r from-primary-500 to-secondary-500 p-6">
+                <h1 class="text-3xl font-bold text-red text-center">Welcome to Quiz Game</h1>
+                <p class="text-black text-center mt-2">Test your knowledge and see your results!</p>
+            </div>
+
+            <div class="p-6">
+                <form id="quizForm" class="space-y-6">
+                    <div class="quiz-question">
+                        <p class="text-lg font-semibold mb-3">1. What is the capital of France?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q1" value="A" class="form-radio text-primary-500 h-5 w-5">
+                                <span>London</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q1" value="B" class="form-radio text-primary-500 h-5 w-5">
+                                <span>Paris</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q1" value="C" class="form-radio text-primary-500 h-5 w-5">
+                                <span>Berlin</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="text-lg font-semibold mb-3">2. Which planet is known as the Red Planet?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q2" value="A" class="form-radio text-primary-500 h-5 w-5">
+                                <span>Venus</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q2" value="B" class="form-radio text-primary-500 h-5 w-5">
+                                <span>Mars</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q2" value="C" class="form-radio text-primary-500 h-5 w-5">
+                                <span>Jupiter</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="text-lg font-semibold mb-3">3. What is 2 + 2?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q3" value="A" class="form-radio text-primary-500 h-5 w-5">
+                                <span>3</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q3" value="B" class="form-radio text-primary-500 h-5 w-5">
+                                <span>4</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q3" value="C" class="form-radio text-primary-500 h-5 w-5">
+                                <span>5</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="text-lg font-semibold mb-3">4. Which language runs in a web browser?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q4" value="A" class="form-radio text-primary-500 h-5 w-5">
+                                <span>Java</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q4" value="B" class="form-radio text-primary-500 h-5 w-5">
+                                <span>Python</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q4" value="C" class="form-radio text-primary-500 h-5 w-5">
+                                <span>JavaScript</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="text-lg font-semibold mb-3">5. What year was JavaScript launched?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q5" value="A" class="form-radio text-primary-500 h-5 w-5">
+                                <span>1995</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q5" value="B" class="form-radio text-primary-500 h-5 w-5">
+                                <span>2000</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q5" value="C" class="form-radio text-primary-500 h-5 w-5">
+                                <span>2010</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center" style="background-color: black;">
+                        <button type="submit"
+                            class="bg-primary-500 hover:bg-primary-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-200">
+                            Submit Quiz
+                        </button>
+                    </div>
+                </form>
+
+                <div id="resultContainer" class="mt-8 hidden">
+                    <div class="bg-gray-100 rounded-lg p-6">
+                        <h2 class="text-xl font-bold text-center mb-4">Your Quiz Results</h2>
+                        <div class="flex justify-center mb-4">
+                            <div class="w-32 h-32 rounded-full bg-primary-100 flex items-center justify-center">
+                                <span id="scorePercentage" class="text-4xl font-bold text-primary-600">0%</span>
+                            </div>
+                        </div>
+                        <p id="scoreMessage" class="text-center text-gray-700"></p>
+                        <div class="mt-4">
+                            <div class="bg-white rounded-lg p-4">
+                                <h3 class="font-semibold mb-2">Answers:</h3>
+                                <ul id="answerList" class="space-y-2"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center" style="background-color: black;">
+                <a href="./task3.html">
+                    <button
+                        class="bg-primary-500 hover:bg-primary-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-200">
+                        Task 2
+                    </button>
+                </a>
+
+            </div>
+            <div class="flex justify-center" style="background-color: black;">
+                <a href="./task2.html">
+                    <button
+                        class="bg-primary-500 hover:bg-primary-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-200">
+                        Task 3
+                    </button>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script>
+        // Initialize Vanta.js background
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x3b82f6,
+            backgroundColor: 0xf8fafc,
+            size: 0.8
+        });
+
+        // Correct answers
+        const correctAnswers = {
+            q1: "B",
+            q2: "B",
+            q3: "B",
+            q4: "C",
+            q5: "A"
+        };
+
+        // Check if results exist in localStorage
+        const storedResults = localStorage.getItem('quizResults');
+        if (storedResults) {
+            displayResults(JSON.parse(storedResults));
+        }
+
+        // Form submission
+        document.getElementById('quizForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const answers = {};
+            let score = 0;
+
+            // Check answers
+            for (const [question, answer] of formData.entries()) {
+                answers[question] = answer;
+                if (answer === correctAnswers[question]) {
+                    score++;
+                }
+            }
+
+            // Calculate percentage
+            let percentage;
+            if (score === 2) percentage = 20;
+            else if (score === 3) percentage = 60;
+            else if (score === 4) percentage = 80;
+            else if (score === 5) percentage = 100;
+            else percentage = 0;
+
+            // Save results to localStorage
+            const results = {
+                score,
+                percentage,
+                answers
+            };
+
+            localStorage.setItem('quizResults', JSON.stringify(results));
+            displayResults(results);
+        });
+
+        function displayResults(results) {
+            const { score, percentage, answers } = results;
+
+            // Show result container
+            document.getElementById('resultContainer').classList.remove('hidden');
+
+            // Update score percentage
+            document.getElementById('scorePercentage').textContent = `${percentage}%`;
+
+            // Update score message
+            const scoreMessage = document.getElementById('scoreMessage');
+            if (percentage === 100) {
+                scoreMessage.textContent = "Perfect! You got all answers correct! 🎉";
+                scoreMessage.className = "text-center text-green-600 font-semibold";
+            } else if (percentage >= 60) {
+                scoreMessage.textContent = "Good job! You passed the quiz! 👍";
+                scoreMessage.className = "text-center text-green-500 font-semibold";
+            } else if (percentage >= 20) {
+                scoreMessage.textContent = "Almost there! Try again to improve your score. 👏";
+                scoreMessage.className = "text-center text-yellow-500 font-semibold";
+            } else {
+                scoreMessage.textContent = "Keep practicing! You'll do better next time. 💪";
+                scoreMessage.className = "text-center text-red-500 font-semibold";
+            }
+
+
+            const answerList = document.getElementById('answerList');
+            answerList.innerHTML = '';
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const li = document.createElement('li');
+                const isCorrect = answer === correctAnswers[question];
+
+                li.innerHTML = `
+                    <div class="flex items-center ${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                        <i data-feather="${isCorrect ? 'check-circle' : 'x-circle'}" class="mr-2"></i>
+                        <span>Question ${question.substring(1)}: Your answer was ${answer} ${isCorrect ? '(Correct)' : '(Incorrect)'}</span>
+                    </div>
+                `;
+                answerList.appendChild(li);
+            }
+
+
+            feather.replace();
+        }
+
+        feather.replace();
+    </script>
+</body>
+
+</html>
